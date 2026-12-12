@@ -91,6 +91,7 @@ def 분석하고_출력하기(남김, 설정):
     표_찍기("분류별 합계", {k: v[0] for k, v in 묶음.items()}, 단위)
     표_찍기("분류별 건수", {k: v[1] for k, v in 묶음.items()}, "건")
     표_찍기("분류별 최댓값", {k: v[2] for k, v in 묶음.items()}, 단위)
+    표_찍기("분류별 평균", {k: round(v[0] / v[1], 1) for k, v in 묶음.items()}, 단위)
 
     print()
     if len(남김) > 0:
