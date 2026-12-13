@@ -9,9 +9,9 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
+import sys
 
 import config
-
 
 def 읽기(경로):
     """CSV 파일을 읽어 사전 목록으로 돌려준다."""
@@ -107,10 +107,24 @@ def 분석하고_출력하기(남김, 설정):
 
 
 def main():
-    설정 = config.설정()
+    if len(sys.argv) > 1:
+        도메인 = sys.argv[1]
+
+        if 도메인 not in config.DOMAINS:
+            print("잘못된 도메인입니다.")
+            print("선택 가능:", ", ".join(config.DOMAINS))
+            return
+
+        설정 = config.DOMAINS[도메인]
+    else:
+        설정 = config.설정()
     print("=== %s 분석 ===" % 설정["이름"])
 
-    행들 = 읽기(설정["파일"])
+    try:
+        행들 = 읽기(설정["파일"])
+    except FileNotFoundError:
+        print("해당 도메인의 CSV 파일이 없습니다.")
+        return
     print("읽은 행 수: %d" % len(행들))
 
     남김, 버림 = 정제(행들, 설정)
